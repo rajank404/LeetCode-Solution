@@ -1,20 +1,15 @@
 class Solution:
-    def search(self, arr: List[int], target: int) -> int:
-        low = 0
-        high = len(arr) - 1
-        while low <= high:
-            mid = low + (high-low)//2
-            if arr[mid] == target:
+    def search(self, nums: list[int], target: int) -> int:
+        l = 0
+        h = len(nums) - 1
+        while l <= h:
+            mid = l + (h -l)//2
+            if target == nums[mid]:
                 return mid
-            elif arr[mid] < target:
-                low = mid + 1
+            elif target < nums[mid]:
+                h = mid - 1
             else:
-                high = mid - 1
+                l = mid + 1
+                
         return -1
-
-       
-
-   
-
-
         
